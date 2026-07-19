@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="th" class="h-full bg-amber-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English for Fun: At Home (PBL) - Grade 3</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for cute icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Itim (playful Thai font) & Fredoka (cute English font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Itim&display=swap" rel="stylesheet">
+
+    <!-- Custom Tailwind Configuration & Custom CSS for flip cards & kid-friendly animations -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Itim', 'Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            pastelYellow: '#FEF08A',
+                            pastelBlue: '#A5F3FC',
+                            pastelGreen: '#BBF7D0',
+                            pastelPink: '#FBCFE8',
+                            darkBlue: '#1E3A8A',
+                            primary: '#FF7B90',
+                            secondary: '#4D96FF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Itim', 'Fredoka', sans-serif;
+            background-image: radial-gradient(#fde047 1px, transparent 0), radial-gradient(#fde047 1px, transparent 0);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            background-color: #fefce8;
+        }
+        /* Custom 3D Flip Card Effect */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Pulse Animation for buttons */
+        @keyframes playful-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .playful-bounce {
+            animation: playful-bounce 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-full flex flex-col selection:bg-brand-primary selection:text-white">
+
+    <!-- Header banner -->
+    <header class="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Logo / Title -->
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-2.5 rounded-full text-rose-500 shadow-inner flex items-center justify-center border-2 border-amber-300 animate-spin-slow">
+                    <i class="fa-solid fa-house-circle-check text-2xl md:text-3xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold tracking-wide drop-shadow-md">English for Fun 🐾</h1>
+                    <p class="text-xs md:text-sm text-yellow-100 font-medium">วิชา ภาษาอังกฤษ เรื่อง At Home (คำศัพท์ในบ้าน) สำหรับ ป.3</p>
+                </div>
+            </div>
+
+            <!-- Student Profile Badge (Mock) -->
+            <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/30 shadow-sm text-xs md:text-sm">
+                <span class="text-yellow-200"><i class="fa-solid fa-star animate-pulse"></i></span>
+                <span class="font-bold">สายลับกู้ภัยตัวน้อย ป.3</span>
+                <div class="w-6 h-6 rounded-full bg-brand-primary flex items-center justify-center text-xs font-bold text-white shadow-md border border-white">
+                    P3
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-Tab Navigation -->
+        <nav class="bg-white/95 border-b border-amber-200 sticky top-[72px] shadow-sm">
+            <div class="max-w-5xl mx-auto px-2 overflow-x-auto">
+                <div class="flex justify-start md:justify-around space-x-1 py-2 text-sm whitespace-nowrap min-w-[580px]">
+                    <!-- Tab 1 -->
+                    <button onclick="switchTab('tab-home')" id="btn-tab-home" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-gray-600 transition-all duration-300 border-2 border-transparent hover:bg-amber-100 hover:text-amber-700 bg-amber-100 text-amber-800 border-amber-400">
+                        <i class="fa-solid fa-house"></i> หน้าแรก: ภารกิจหาเจ้าตูบ
+                    </button>
+                    <!-- Tab 2 -->
+                    <button onclick="switchTab('tab-resources')" id="btn-tab-resources" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-gray-600 transition-all duration-300 border-2 border-transparent hover:bg-cyan-100 hover:text-cyan-700">
+                        <i class="fa-solid fa-book-open-reader"></i> หน้าที่ 2: ห้องเรียนค้นคว้า
+                    </button>
+                    <!-- Tab 3 -->
+                    <button onclick="switchTab('tab-discussion')" id="btn-tab-discussion" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-gray-600 transition-all duration-300 border-2 border-transparent hover:bg-emerald-100 hover:text-emerald-700">
+                        <i class="fa-solid fa-comments"></i> หน้าที่ 3: รวมพลังระดมความคิด
+                    </button>
+                    <!-- Tab 4 -->
+                    <button onclick="switchTab('tab-solve')" id="btn-tab-solve" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-gray-600 transition-all duration-300 border-2 border-transparent hover:bg-rose-100 hover:text-rose-700">
+                        <i class="fa-solid fa-puzzle-piece"></i> หน้าที่ 4: คลี่คลายคดีสุนัขหลง
+                    </button>
+                    <!-- Tab 5 -->
+                    <button onclick="switchTab('tab-eval')" id="btn-tab-eval" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-gray-600 transition-all duration-300 border-2 border-transparent hover:bg-purple-100 hover:text-purple-700">
+                        <i class="fa-solid fa-square-poll-vertical"></i> หน้าที่ 5: ตรวจพลังสายลับ
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 md:p-6">
+
+        <!-- TAB 1: HOME (Trigger Event & Mission Overview) -->
+        <section id="tab-home" class="tab-content transition-opacity duration-300">
+            <!-- Learning Steps Banner -->
+            <div class="bg-amber-100 border-2 border-amber-400 rounded-3xl p-4 mb-6 shadow-sm">
+                <h3 class="font-bold text-amber-900 mb-3 flex items-center gap-2 text-base md:text-lg">
+                    <span class="bg-amber-400 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">🧩</span>
+                    กระบวนการเรียนรู้ 5 ขั้นตอนสำหรับสุดยอดสายลับ ป.3
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-xs md:text-sm font-semibold">
+                    <div class="bg-white p-2.5 rounded-xl border border-amber-200 text-center flex flex-col items-center">
+                        <span class="text-amber-500 font-bold mb-1">ขั้นที่ 1</span>
+                        <span>🔍 อ่านเบาะแสปัญหา</span>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-amber-200 text-center flex flex-col items-center">
+                        <span class="text-cyan-500 font-bold mb-1">ขั้นที่ 2</span>
+                        <span>📚 ค้นหาคำศัพท์ในบ้าน</span>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-amber-200 text-center flex flex-col items-center">
+                        <span class="text-emerald-500 font-bold mb-1">ขั้นที่ 3</span>
+                        <span>💬 แลกเปลี่ยนไอเดีย</span>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-amber-200 text-center flex flex-col items-center">
+                        <span class="text-rose-500 font-bold mb-1">ขั้นที่ 4</span>
+                        <span>🧩 ถอดรหัสพาเจ้าตูบกลับ</span>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-amber-200 text-center flex flex-col items-center col-span-2 md:col-span-1">
+                        <span class="text-purple-500 font-bold mb-1">ขั้นที่ 5</span>
+                        <span>🏆 ประเมินความเก่งตัวเอง</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trigger Event (เรื่องเล่ากระตุ้นปัญหา) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Left: Big Story Card -->
+                <div class="md:col-span-2 bg-white rounded-3xl border-4 border-rose-300 shadow-xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-rose-400 to-pink-400 px-6 py-4 text-white flex items-center justify-between">
+                        <h2 class="text-xl md:text-2xl font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-bullhorn animate-bounce"></i> เรื่องด่วน! เจ้า "โกโก้" หายไปในบ้านหลังใหญ่
+                        </h2>
+                        <span class="bg-white text-rose-500 text-xs px-3 py-1.5 rounded-full font-bold shadow-md">ปัญหาจุดประกาย 🚨</span>
+                    </div>
+
+                    <div class="p-6 space-y-4 text-gray-700 leading-relaxed text-sm md:text-base">
+                        <div class="flex items-start gap-4">
+                            <img src="https://placehold.co/120x120/FFD1D9/991B1B?text=🐾+Coco" alt="Coco the puppy" class="w-20 h-20 md:w-24 md:h-24 rounded-2xl border-4 border-pink-200 shadow-md flex-shrink-0 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/150';">
+                            <div>
+                                <p class="text-rose-600 font-bold text-base md:text-lg">"ก๊อก ก๊อก! เพื่อนๆ ป.3 ช่วยเจ้าของบ้านหาเจ้าตูบที!"</p>
+                                <p class="mt-1">
+                                    วันนี้เป็นวันหยุดสุดแสนสดใสของ <strong>"น้องบิลลี่"</strong> แต่ทว่า... มีวิกฤตเกิดขึ้น! เจ้า <strong>"โกโก้" (Coco)</strong> ลูกสุนัขแสนซนอายุ 3 เดือน แอบหนีออกจากอ้อมกอด ไปวิ่งเล่นซ่อนหาในบ้านหลังใหญ่ 5 ห้อง!
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="bg-amber-50 p-4 rounded-2xl border border-dashed border-amber-300 text-gray-800">
+                            🚨 บิลลี่จำคำศัพท์ภาษาอังกฤษในบ้านไม่ได้เลย! แต่เจ้าโกโก้กำลังส่งรหัสลับสัญญาณเสียงมาบอกพวกเราว่ามันอยู่ที่ไหนเป็นภาษาไทย... บิลลี่เหงื่อตกเลยล่ะ เพราะถ้าเขาหาไม่ถูกห้อง เขาจะไม่เจอโกโก้ที่แอบย่องเงียบๆ เลย!
+                        </p>
+
+                        <div class="bg-rose-50 p-4 rounded-2xl border-2 border-rose-200">
+                            <h4 class="font-bold text-rose-800 mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-key"></i> กระดาษคำใบ้ที่แอบเจอในคดีนี้ (The Clues):
+                            </h4>
+                            <ul class="space-y-2 text-sm text-rose-900">
+                                <li class="flex items-center gap-2">
+                                    <span class="bg-rose-400 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">1</span>
+                                    <span>"หอมฟุ้ง! โกโก้อยู่ใกล้ตู้เย็นใบโตและเตาแก๊สอุ่นๆ ทายสิอยู่ห้องไหนนะ?"</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="bg-rose-400 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">2</span>
+                                    <span>"นุ่มจังเลย! โกโก้กำลังกระโดดเล่นบนเตียงนุ่มๆ ห่มผ้าห่มผืนหนา ทายสิห้องไหนนะ?"</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="bg-rose-400 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">3</span>
+                                    <span>"เปียกซู่! โกโก้อยู่ตรงที่มีอ่างอาบน้ำ สบู่หอมฉุย และกระจกเงา ทายสิห้องไหนนะ?"</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="bg-rose-400 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">4</span>
+                                    <span>"สนุกสุดเหวี่ยง! โกโก้นอนเหยียดตัวยาวดูทีวีอยู่บนโซฟาหน้าทีวีเครื่องใหญ่ ทายสิห้องไหนนะ?"</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Mission Card -->
+                <div class="flex flex-col gap-4">
+                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-3xl border-4 border-indigo-300 p-6 shadow-xl relative overflow-hidden flex-grow">
+                        <div class="absolute -right-6 -bottom-6 text-indigo-200/50 text-8xl">
+                            <i class="fa-solid fa-shield-cat"></i>
+                        </div>
+                        <span class="bg-indigo-500 text-white text-xs px-3 py-1 rounded-full font-bold uppercase shadow-sm">Your Mission 🦸‍♂️</span>
+                        <h3 class="text-xl font-bold text-indigo-950 mt-3 mb-2">ภารกิจของเรา</h3>
+                        <p class="text-gray-700 text-sm leading-relaxed mb-4">
+                            เพื่อช่วยบิลลี่พาโกโก้กลับมาอย่างปลอดภัย เพื่อนๆ ป.3 ต้องปฏิบัติงานดังนี้:
+                        </p>
+                        <ul class="space-y-3 text-sm text-indigo-900 font-semibold mb-4">
+                            <li class="flex items-start gap-2">
+                                <span class="text-indigo-500 text-base mt-0.5">📌</span>
+                                <span>สืบค้นคำศัพท์ภาษาอังกฤษเกี่ยวกับห้องต่างๆ ในบ้าน เพื่อเป็นข้อมูล</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-indigo-500 text-base mt-0.5">📌</span>
+                                <span>เปรียบเทียบ "กระดาษคำใบ้" กับห้องในบ้านให้ถูกต้อง</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-indigo-500 text-base mt-0.5">📌</span>
+                                <span>ส่งคำตอบชื่อห้องภาษาอังกฤษทั้ง 4 ห้องเพื่อไขกุญแจช่วยตูบ</span>
+                            </li>
+                        </ul>
+
+                        <button onclick="switchTab('tab-resources')" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-4 rounded-2xl shadow-lg hover:shadow-indigo-300/50 transition-all duration-300 flex items-center justify-center gap-2">
+                            <span>ไปหาความรู้ช่วยโกโก้กันเลย!</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Warning Kids Tips -->
+                    <div class="bg-yellow-100 border border-yellow-300 rounded-2xl p-4 flex gap-3 items-start">
+                        <span class="text-2xl text-yellow-500"><i class="fa-solid fa-lightbulb"></i></span>
+                        <div class="text-xs text-yellow-800">
+                            <p class="font-bold">คำแนะนำสำหรับผู้ช่วยตัวจิ๋ว:</p>
+                            <p class="mt-0.5">หากไม่แน่ใจคำศัพท์ภาษาอังกฤษ ให้เปิดดูหน้ารับข้อมูลการเรียนรู้ (หน้าที่ 2) เพื่อสะกดคำศัพท์ให้ถูกต้องก่อนตอบคำถามนะจ๊ะ!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: RESOURCES (Interactive Learning Resources) -->
+        <section id="tab-resources" class="tab-content hidden transition-opacity duration-300">
+            <div class="bg-white rounded-3xl border-4 border-cyan-300 shadow-xl p-6 mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-cyan-500 text-white p-2.5 rounded-full"><i class="fa-solid fa-graduation-cap text-lg"></i></span>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800">แหล่งเรียนรู้คลังคำศัพท์ "At Home"</h2>
+                        <p class="text-xs md:text-sm text-cyan-600 font-semibold">ฝึกอ่าน ออกเสียง และเรียนรู้คำศัพท์เพื่อนำไปตอบคำถามไขปัญหา</p>
+                    </div>
+                </div>
+
+                <!-- Inner Flex Content: Video and Interactive Cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left: Interactive Video Section -->
+                    <div class="lg:col-span-1 bg-cyan-50 p-4 rounded-2xl border border-cyan-200">
+                        <h3 class="font-bold text-cyan-800 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-play"></i> สื่อวิดีโอแนะนำบทเรียน
+                        </h3>
+                        <!-- Simulated Interactive Animated Video Area -->
+                        <div class="relative rounded-xl overflow-hidden aspect-video bg-slate-900 flex items-center justify-center group shadow-md cursor-pointer border border-cyan-300" onclick="playSimulatedVideo()">
+                            <img src="https://placehold.co/600x340/0E7490/FFFFFF?text=Click+to+Play+English+At+Home+Song" alt="Video thumbnail" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-white">
+                                <span class="bg-red-500 group-hover:bg-red-600 transition-colors w-16 h-16 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 duration-300">
+                                    <i class="fa-solid fa-play text-2xl ml-1"></i>
+                                </span>
+                                <span class="text-xs font-bold mt-2 bg-black/60 px-2 py-1 rounded">สนุกสนาน 3 นาทีสำหรับการเรียนรู้</span>
+                            </div>
+                        </div>
+                        <!-- Video description -->
+                        <div class="mt-3 text-xs md:text-sm text-cyan-900 leading-relaxed space-y-1">
+                            <p class="font-bold">💡 สิ่งที่น้องๆ จะได้รับจากวิดีโอเพลง:</p>
+                            <p>⭐ การออกเสียงคำว่า Bedroom, Kitchen, Living Room และ Bathroom</p>
+                            <p>⭐ วิธีสร้างประโยคบอกเล่าอย่างง่าย เช่น "He is in the living room."</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Flashcards Grid -->
+                    <div class="lg:col-span-2">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-gray-800 text-base md:text-lg flex items-center gap-1.5">
+                                <i class="fa-solid fa-clone text-amber-500"></i> การ์ดคำศัพท์ 3 มิติ (คลิกเพื่อพลิกดูความหมาย)
+                            </h3>
+                            <span class="text-xs bg-cyan-100 text-cyan-700 px-3 py-1 rounded-full font-bold animate-pulse">มีทั้งหมด 6 ห้องสุดอัศจรรย์</span>
+                        </div>
+
+                        <!-- Vocabulary Cards Grid -->
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <!-- Card 1: Kitchen -->
+                            <div class="perspective-1000 w-full h-40 cursor-pointer" onclick="toggleFlip(this)">
+                                <div class="relative w-full h-full duration-500 preserve-3d shadow-md hover:shadow-lg rounded-2xl">
+                                    <!-- Front -->
+                                    <div class="absolute inset-0 bg-amber-100 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-amber-300 backface-hidden">
+                                        <span class="text-4xl mb-1">🍳</span>
+                                        <h4 class="font-bold text-amber-900 text-lg">Kitchen</h4>
+                                        <span class="text-xs bg-amber-200 text-amber-800 px-2 py-0.5 rounded-full font-semibold">ห้องนี้คืออะไรนะ?</span>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="absolute inset-0 bg-amber-400 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-amber-500 text-white rotate-y-180 backface-hidden">
+                                        <h4 class="font-black text-lg">ห้องครัว</h4>
+                                        <p class="text-[11px] text-yellow-50 text-center mt-1">🍳 We cook in the kitchen.</p>
+                                        <button onclick="speakWord('Kitchen', event)" class="mt-2 bg-white text-amber-800 text-xs px-2 py-1 rounded-md font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-volume-high"></i> ฟังเสียง
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Bedroom -->
+                            <div class="perspective-1000 w-full h-40 cursor-pointer" onclick="toggleFlip(this)">
+                                <div class="relative w-full h-full duration-500 preserve-3d shadow-md hover:shadow-lg rounded-2xl">
+                                    <!-- Front -->
+                                    <div class="absolute inset-0 bg-blue-100 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-blue-300 backface-hidden">
+                                        <span class="text-4xl mb-1">🛌</span>
+                                        <h4 class="font-bold text-blue-900 text-lg">Bedroom</h4>
+                                        <span class="text-xs bg-blue-200 text-blue-800 px-2 py-0.5 rounded-full font-semibold">ห้องนี้คืออะไรนะ?</span>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="absolute inset-0 bg-blue-400 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-blue-500 text-white rotate-y-180 backface-hidden">
+                                        <h4 class="font-black text-lg">ห้องนอน</h4>
+                                        <p class="text-[11px] text-blue-50 text-center mt-1">🛌 I sleep in the bedroom.</p>
+                                        <button onclick="speakWord('Bedroom', event)" class="mt-2 bg-white text-blue-800 text-xs px-2 py-1 rounded-md font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-volume-high"></i> ฟังเสียง
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Bathroom -->
+                            <div class="perspective-1000 w-full h-40 cursor-pointer" onclick="toggleFlip(this)">
+                                <div class="relative w-full h-full duration-500 preserve-3d shadow-md hover:shadow-lg rounded-2xl">
+                                    <!-- Front -->
+                                    <div class="absolute inset-0 bg-teal-100 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-teal-300 backface-hidden">
+                                        <span class="text-4xl mb-1">🛀</span>
+                                        <h4 class="font-bold text-teal-900 text-lg">Bathroom</h4>
+                                        <span class="text-xs bg-teal-200 text-teal-800 px-2 py-0.5 rounded-full font-semibold">ห้องนี้คืออะไรนะ?</span>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="absolute inset-0 bg-teal-400 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-teal-500 text-white rotate-y-180 backface-hidden">
+                                        <h4 class="font-black text-lg">ห้องน้ำ</h4>
+                                        <p class="text-[11px] text-teal-50 text-center mt-1">🛀 I wash hands in the bathroom.</p>
+                                        <button onclick="speakWord('Bathroom', event)" class="mt-2 bg-white text-teal-800 text-xs px-2 py-1 rounded-md font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-volume-high"></i> ฟังเสียง
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Living Room -->
+                            <div class="perspective-1000 w-full h-40 cursor-pointer" onclick="toggleFlip(this)">
+                                <div class="relative w-full h-full duration-500 preserve-3d shadow-md hover:shadow-lg rounded-2xl">
+                                    <!-- Front -->
+                                    <div class="absolute inset-0 bg-purple-100 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-purple-300 backface-hidden">
+                                        <span class="text-4xl mb-1">🛋️</span>
+                                        <h4 class="font-bold text-purple-900 text-sm md:text-base">Living Room</h4>
+                                        <span class="text-xs bg-purple-200 text-purple-800 px-2 py-0.5 rounded-full font-semibold">ห้องนี้คืออะไรนะ?</span>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="absolute inset-0 bg-purple-400 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-purple-500 text-white rotate-y-180 backface-hidden">
+                                        <h4 class="font-black text-lg">ห้องนั่งเล่น</h4>
+                                        <p class="text-[11px] text-purple-50 text-center mt-1">🛋️ We watch TV in the living room.</p>
+                                        <button onclick="speakWord('Living Room', event)" class="mt-2 bg-white text-purple-800 text-xs px-2 py-1 rounded-md font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-volume-high"></i> ฟังเสียง
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 5: Dining Room -->
+                            <div class="perspective-1000 w-full h-40 cursor-pointer" onclick="toggleFlip(this)">
+                                <div class="relative w-full h-full duration-500 preserve-3d shadow-md hover:shadow-lg rounded-2xl">
+                                    <!-- Front -->
+                                    <div class="absolute inset-0 bg-pink-100 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-pink-300 backface-hidden">
+                                        <span class="text-4xl mb-1">🍽️</span>
+                                        <h4 class="font-bold text-pink-900 text-sm md:text-base">Dining Room</h4>
+                                        <span class="text-xs bg-pink-200 text-pink-800 px-2 py-0.5 rounded-full font-semibold">ห้องนี้คืออะไรนะ?</span>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="absolute inset-0 bg-pink-400 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-pink-500 text-white rotate-y-180 backface-hidden">
+                                        <h4 class="font-black text-lg">ห้องทานอาหาร</h4>
+                                        <p class="text-[11px] text-pink-50 text-center mt-1">🍽️ We eat dinner in dining room.</p>
+                                        <button onclick="speakWord('Dining Room', event)" class="mt-2 bg-white text-pink-800 text-xs px-2 py-1 rounded-md font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-volume-high"></i> ฟังเสียง
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 6: Garden -->
+                            <div class="perspective-1000 w-full h-40 cursor-pointer" onclick="toggleFlip(this)">
+                                <div class="relative w-full h-full duration-500 preserve-3d shadow-md hover:shadow-lg rounded-2xl">
+                                    <!-- Front -->
+                                    <div class="absolute inset-0 bg-emerald-100 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-emerald-300 backface-hidden">
+                                        <span class="text-4xl mb-1">🏡🌳</span>
+                                        <h4 class="font-bold text-emerald-900 text-lg">Garden</h4>
+                                        <span class="text-xs bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded-full font-semibold">ห้องนี้คืออะไรนะ?</span>
+                                    </div>
+                                    <!-- Back -->
+                                    <div class="absolute inset-0 bg-emerald-400 rounded-2xl flex flex-col items-center justify-center p-3 border-2 border-emerald-500 text-white rotate-y-180 backface-hidden">
+                                        <h4 class="font-black text-lg">สวนหน้าบ้าน</h4>
+                                        <p class="text-[11px] text-emerald-50 text-center mt-1">🌳 I play football in the garden.</p>
+                                        <button onclick="speakWord('Garden', event)" class="mt-2 bg-white text-emerald-800 text-xs px-2 py-1 rounded-md font-bold flex items-center gap-1">
+                                            <i class="fa-solid fa-volume-high"></i> ฟังเสียง
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Area navigation -->
+            <div class="flex justify-end">
+                <button onclick="switchTab('tab-discussion')" class="bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 px-6 rounded-2xl shadow-lg transition-all flex items-center gap-2">
+                    <span>เรียนรู้เสร็จแล้ว! ไปแลกเปลี่ยนกับเพื่อนๆ กัน</span> <i class="fa-solid fa-comments"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB 3: DISCUSSION (PBL Class Interactive Discussion Board) -->
+        <section id="tab-discussion" class="tab-content hidden transition-opacity duration-300">
+            <div class="bg-white rounded-3xl border-4 border-emerald-300 shadow-xl p-6 mb-6">
+                <!-- Discussion Header -->
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-emerald-500 text-white p-2.5 rounded-full"><i class="fa-solid fa-people-group text-lg"></i></span>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800">ศูนย์ประสานงานข่าวสารและระดมความคิดเห็น</h2>
+                        <p class="text-xs md:text-sm text-emerald-600 font-semibold">แลกเปลี่ยนข้อมูลเรื่องความหมายคำใบ้และคำศัพท์เพื่อความแม่นยำ</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Forum Comment Feed -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-gray-800 flex items-center gap-1.5 text-sm md:text-base">
+                                <i class="fa-regular fa-comment-dots"></i> หัวข้อพูดคุย: "คิดว่าห้องครัวกับห้องนั่งเล่นของเจ้าโกโก้สะกดยังไงนะ?"
+                            </h3>
+                            <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-1 rounded font-bold" id="comments-count">4 ข้อความ</span>
+                        </div>
+
+                        <!-- Scrollable Feed -->
+                        <div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-200 max-h-[350px] overflow-y-auto space-y-3" id="discussion-feed">
+                            <!-- Pre-loaded interactive message 1 -->
+                            <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    <div class="w-8 h-8 rounded-full bg-rose-200 text-rose-700 font-bold flex items-center justify-center text-xs border border-rose-300">ตูน</div>
+                                    <div class="text-xs">
+                                        <span class="font-bold text-gray-800">น้องการ์ตูน ป.3/1</span>
+                                        <span class="text-gray-400 mx-1">•</span>
+                                        <span class="text-gray-400">2 นาทีที่แล้ว</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-700 font-medium">เรามั่นใจมาก! คำใบ้ที่ 1 ที่มีตู้เย็น ใบใหญ่ๆ คือห้อง <strong class="text-amber-600">Kitchen (ห้องครัว)</strong> แน่เลย บิลลี่ส่งรูปไปต้องเป็นห้องนี้ชัวร์!</p>
+                            </div>
+
+                            <!-- Pre-loaded interactive message 2 -->
+                            <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    <div class="w-8 h-8 rounded-full bg-blue-200 text-blue-700 font-bold flex items-center justify-center text-xs border border-blue-300">เต๋า</div>
+                                    <div class="text-xs">
+                                        <span class="font-bold text-gray-800">น้องต้นเต๋า ป.3/3</span>
+                                        <span class="text-gray-400 mx-1">•</span>
+                                        <span class="text-gray-400">5 นาทีที่แล้ว</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-700 font-medium">คำใบ้ที่ 3 ตรงที่มีอ่างอาบน้ำ สะกดยากจังเลย... <strong class="text-teal-600">Bathroom</strong> มีตัว r หรือเปล่าครับเพื่อนๆ? ช่วยแชร์หน่อยย</p>
+                            </div>
+
+                            <!-- Pre-loaded interactive message 3 -->
+                            <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    <div class="w-8 h-8 rounded-full bg-emerald-200 text-emerald-700 font-bold flex items-center justify-center text-xs border border-emerald-300">น้ำ</div>
+                                    <div class="text-xs">
+                                        <span class="font-bold text-gray-800">น้องใบบัว ป.3/1</span>
+                                        <span class="text-gray-400 mx-1">•</span>
+                                        <span class="text-gray-400">10 นาทีที่แล้ว</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-700 font-medium">น้องเต๋า <strong class="text-teal-600">Bathroom</strong> สะกดว่า B-A-T-H-R-O-O-M ไม่มีตัว r ตอนกลางนะจ๊ะ แต่มีตัว r ก่อน o-o-m นะจ๊ะ สู้ๆ!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post New Comment Section -->
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+                        <h3 class="font-bold text-emerald-800 mb-2 flex items-center gap-1">
+                            <i class="fa-solid fa-pen-nib"></i> ร่วมแสดงความคิดเห็น
+                        </h3>
+                        <p class="text-xs text-emerald-900 mb-3 leading-relaxed">
+                            เขียนข้อคิดเห็นสั้นๆ ชี้แนะแนวทางให้กับเพื่อน ป.3 คนอื่นๆ ในเว็บบอร์ด เพื่อความร่วมมือในการกู้ภัยกันเลยครับ!
+                        </p>
+
+                        <form id="comment-form" onsubmit="postComment(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">ชื่อเล่นของคุณ (ป.3):</label>
+                                <input type="text" id="commenter-name" required placeholder="เช่น น้องกัปตัน ป.3/2" class="w-full px-3 py-2 rounded-xl text-sm border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">ข้อความแบ่งปันความรู้:</label>
+                                <textarea id="commenter-text" required rows="3" placeholder="เขียนตอบ แบ่งปันวิธีจำ หรือความรู้สึกเลย..." class="w-full px-3 py-2 rounded-xl text-sm border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none transition-all"></textarea>
+                            </div>
+                            <!-- Cute Pre-defined Suggestion Chips -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="insertSuggestion('ชอบการ์ดคำศัพท์มากๆ เลยครับ')" class="bg-white hover:bg-amber-100 text-[10px] text-gray-600 border border-gray-300 px-2 py-0.5 rounded-full">ชอบการ์ดมาก</button>
+                                <button type="button" onclick="insertSuggestion('อย่าลืมสะกดตัวใหญ่ขึ้นต้นคำศัพท์นะเพื่อนๆ')" class="bg-white hover:bg-amber-100 text-[10px] text-gray-600 border border-gray-300 px-2 py-0.5 rounded-full">คำแนะนำสะกด</button>
+                                <button type="button" onclick="insertSuggestion('เราช่วยเจ้าตูบสำเร็จแล้วจ้า')" class="bg-white hover:bg-amber-100 text-[10px] text-gray-600 border border-gray-300 px-2 py-0.5 rounded-full">กู้ภัยสำเร็จ</button>
+                            </div>
+
+                            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-4 rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-paper-plane"></i> ส่งข้อความแชร์ไอเดีย
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Transition buttons -->
+            <div class="flex justify-end">
+                <button onclick="switchTab('tab-solve')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-2xl shadow-lg transition-all flex items-center gap-2">
+                    <span>ขั้นถัดไป! ถอดรหัสส่งคำตอบให้บิลลี่</span> <i class="fa-solid fa-puzzle-piece"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB 4: SOLVE THE PROBLEM (The Interactive Solution Form) -->
+        <section id="tab-solve" class="tab-content hidden transition-opacity duration-300">
+            <div class="bg-white rounded-3xl border-4 border-rose-300 shadow-xl p-6 mb-6">
+                <!-- Solving Header -->
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-rose-500 text-white p-2.5 rounded-full"><i class="fa-solid fa-key text-lg"></i></span>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800">ปฏิบัติการส่งรหัสลับแก้ไขวิกฤตสุนัขหลงทาง</h2>
+                        <p class="text-xs md:text-sm text-rose-600 font-semibold">จับคู่กระดาษคำใบ้บอกเล่าพฤติกรรมกับชื่อห้องภาษาอังกฤษให้ถูกต้อง!</p>
+                    </div>
+                </div>
+
+                <!-- Problem Solving Grid Form -->
+                <form id="pbl-form" onsubmit="submitPBLSolution(event)" class="space-y-6">
+                    <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 mb-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">📋</span>
+                            <span class="font-bold text-gray-800 text-sm md:text-base">ข้อมูลผู้เข้าไขกู้ภัย (เพื่อกรอกประกาศนียบัตร)</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">ชื่อ-นามสกุล ของนักเรียน:</label>
+                                <input type="text" id="student-name" required placeholder="เด็กชาย/เด็กหญิง รักการเรียน" class="w-full px-3 py-2 rounded-xl text-sm border-2 border-amber-200 focus:border-rose-400 focus:outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">ชั้นเรียน และเลขที่:</label>
+                                <input type="text" id="student-class" required placeholder="ป.3/1 เลขที่ 99" class="w-full px-3 py-2 rounded-xl text-sm border-2 border-amber-200 focus:border-rose-400 focus:outline-none transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step interactive matching items -->
+                    <div class="space-y-4">
+                        <!-- Card 1 Kitchen -->
+                        <div class="p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/40 hover:bg-amber-50 hover:border-amber-400 transition-all">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="space-y-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-amber-400 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">1</span>
+                                        <h4 class="font-bold text-gray-800 text-sm md:text-base">คำใบ้ที่ 1: "หอมฟุ้งลอยลม"</h4>
+                                    </div>
+                                    <p class="text-xs md:text-sm text-gray-600 pl-8">"โกโก้อยู่ใกล้ตู้เย็นใบโตและเตาแก๊สอุ่นๆ กลิ่นไส้กรอกย่างหอมๆ ลอยมาโดนจมูก"</p>
+                                </div>
+                                <div class="pl-8 md:pl-0">
+                                    <label class="block text-xs font-bold text-gray-500 mb-1">เลือกห้องภาษาอังกฤษ:</label>
+                                    <select id="clue-1-answer" required class="px-3 py-2 rounded-xl text-sm border-2 border-gray-300 font-bold text-gray-700 focus:border-rose-500 focus:outline-none bg-white">
+                                        <option value="">-- กรุณาเลือกคำตอบ --</option>
+                                        <option value="Bedroom">Bedroom (ห้องนอน)</option>
+                                        <option value="Bathroom">Bathroom (ห้องน้ำ)</option>
+                                        <option value="Kitchen">Kitchen (ห้องครัว)</option>
+                                        <option value="Living Room">Living Room (ห้องนั่งเล่น)</option>
+                                        <option value="Garden">Garden (สวนหน้าบ้าน)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 Bedroom -->
+                        <div class="p-4 rounded-2xl border-2 border-blue-200 bg-blue-50/40 hover:bg-blue-50 hover:border-blue-400 transition-all">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="space-y-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-blue-400 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">2</span>
+                                        <h4 class="font-bold text-gray-800 text-sm md:text-base">คำใบ้ที่ 2: "ความนุ่มนิ่มอบอุ่น"</h4>
+                                    </div>
+                                    <p class="text-xs md:text-sm text-gray-600 pl-8">"โกโก้กำลังแอบกระโดดดึ๋งๆ อยู่บนฟูกที่นอนนุ่มๆ มีหมอนกลมกลิ่นแป้งเด็กด้วยล่ะ"</p>
+                                </div>
+                                <div class="pl-8 md:pl-0">
+                                    <label class="block text-xs font-bold text-gray-500 mb-1">เลือกห้องภาษาอังกฤษ:</label>
+                                    <select id="clue-2-answer" required class="px-3 py-2 rounded-xl text-sm border-2 border-gray-300 font-bold text-gray-700 focus:border-rose-500 focus:outline-none bg-white">
+                                        <option value="">-- กรุณาเลือกคำตอบ --</option>
+                                        <option value="Bedroom">Bedroom (ห้องนอน)</option>
+                                        <option value="Bathroom">Bathroom (ห้องน้ำ)</option>
+                                        <option value="Kitchen">Kitchen (ห้องครัว)</option>
+                                        <option value="Living Room">Living Room (ห้องนั่งเล่น)</option>
+                                        <option value="Garden">Garden (สวนหน้าบ้าน)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 Bathroom -->
+                        <div class="p-4 rounded-2xl border-2 border-teal-200 bg-teal-50/40 hover:bg-teal-50 hover:border-teal-400 transition-all">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="space-y-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-teal-400 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">3</span>
+                                        <h4 class="font-bold text-gray-800 text-sm md:text-base">คำใบ้ที่ 3: "เปียกซ่าสู้ฟองสบู่"</h4>
+                                    </div>
+                                    <p class="text-xs md:text-sm text-gray-600 pl-8">"โกโก้เห็นน้ำอุ่นไหลลงจากฝักบัว มีกลิ่นสบู่หอมละมุนลอยอยู่ใกล้กระจกบานใหญ่"</p>
+                                </div>
+                                <div class="pl-8 md:pl-0">
+                                    <label class="block text-xs font-bold text-gray-500 mb-1">เลือกห้องภาษาอังกฤษ:</label>
+                                    <select id="clue-3-answer" required class="px-3 py-2 rounded-xl text-sm border-2 border-gray-300 font-bold text-gray-700 focus:border-rose-500 focus:outline-none bg-white">
+                                        <option value="">-- กรุณาเลือกคำตอบ --</option>
+                                        <option value="Bedroom">Bedroom (ห้องนอน)</option>
+                                        <option value="Bathroom">Bathroom (ห้องน้ำ)</option>
+                                        <option value="Kitchen">Kitchen (ห้องครัว)</option>
+                                        <option value="Living Room">Living Room (ห้องนั่งเล่น)</option>
+                                        <option value="Garden">Garden (สวนหน้าบ้าน)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 Living Room -->
+                        <div class="p-4 rounded-2xl border-2 border-purple-200 bg-purple-50/40 hover:bg-purple-50 hover:border-purple-400 transition-all">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div class="space-y-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-purple-400 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-sm">4</span>
+                                        <h4 class="font-bold text-gray-800 text-sm md:text-base">คำใบ้ที่ 4: "พักผ่อนอุ่นใจหน้าทีวี"</h4>
+                                    </div>
+                                    <p class="text-xs md:text-sm text-gray-600 pl-8">"โกโก้นอนขดบนเก้าอี้เบาะโซฟายาว มีครอบครัวนั่งกินขนมดูโทรทัศน์อย่างสนุกสนาน"</p>
+                                </div>
+                                <div class="pl-8 md:pl-0">
+                                    <label class="block text-xs font-bold text-gray-500 mb-1">เลือกห้องภาษาอังกฤษ:</label>
+                                    <select id="clue-4-answer" required class="px-3 py-2 rounded-xl text-sm border-2 border-gray-300 font-bold text-gray-700 focus:border-rose-500 focus:outline-none bg-white">
+                                        <option value="">-- กรุณาเลือกคำตอบ --</option>
+                                        <option value="Bedroom">Bedroom (ห้องนอน)</option>
+                                        <option value="Bathroom">Bathroom (ห้องน้ำ)</option>
+                                        <option value="Kitchen">Kitchen (ห้องครัว)</option>
+                                        <option value="Living Room">Living Room (ห้องนั่งเล่น)</option>
+                                        <option value="Garden">Garden (สวนหน้าบ้าน)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submission Action button -->
+                    <div class="text-center pt-4">
+                        <button type="submit" class="bg-rose-500 hover:bg-rose-600 text-white font-black text-base md:text-lg py-3 px-8 rounded-2xl shadow-xl hover:shadow-rose-300/60 transform hover:-translate-y-0.5 transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane animate-pulse"></i> ส่งสรุปรายงานช่วยโกโก้กลับบ้าน!
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Interactive Success Certificate Modal Overlay (Initially Hidden) -->
+                <div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div class="bg-white rounded-3xl border-8 border-yellow-300 p-6 md:p-8 max-w-lg w-full text-center shadow-2xl relative animate-playful-bounce">
+                        <div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-yellow-400 border-4 border-white w-24 h-24 rounded-full flex items-center justify-center text-5xl shadow-lg">
+                            🏆
+                        </div>
+                        <div class="mt-10 space-y-4">
+                            <h3 class="text-2xl md:text-3xl font-black text-amber-600">ยินดีด้วย! ภารกิจสำเร็จ</h3>
+                            <p class="text-sm text-gray-600 font-medium leading-relaxed">
+                                คุณได้ช่วยน้องบิลลี่ตามหาเจ้าตูบ **"โกโก้"** ได้สำเร็จปลอดภัยในพริบตา! ด้วยพลังคำศัพท์สืบค้นภาษาอังกฤษของคุณ!
+                            </p>
+                            
+                            <!-- Mock Dynamic Certificate -->
+                            <div class="bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 my-2 text-center">
+                                <p class="text-xs text-amber-700 font-bold">เกียรติบัตรยอดสายลับกู้ภัยคำศัพท์</p>
+                                <h4 class="text-xl font-bold text-gray-800 my-1" id="cert-student-name">สมชาย นามสมมุติ</h4>
+                                <p class="text-xs text-gray-500">ระดับชั้น <span id="cert-student-class">ป.3/1</span></p>
+                                <div class="flex justify-center gap-1.5 mt-2.5">
+                                    <span class="text-yellow-400 text-sm"><i class="fa-solid fa-star"></i></span>
+                                    <span class="text-yellow-400 text-sm"><i class="fa-solid fa-star"></i></span>
+                                    <span class="text-yellow-400 text-sm"><i class="fa-solid fa-star"></i></span>
+                                    <span class="text-yellow-400 text-sm"><i class="fa-solid fa-star"></i></span>
+                                    <span class="text-yellow-400 text-sm"><i class="fa-solid fa-star"></i></span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3 justify-center">
+                                <button onclick="closeModalAndGoToEval()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-6 rounded-xl shadow-md transition-all text-sm">
+                                    ก้าวสู่การประเมินตนเอง <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                                <button onclick="closeModalOnly()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 px-4 rounded-xl text-sm">
+                                    กลับหน้าทำภารกิจ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: SELF-EVALUATION & ASSESSMENT -->
+        <section id="tab-eval" class="tab-content hidden transition-opacity duration-300">
+            <!-- Part 1: Learning Rubric Standard Definition -->
+            <div class="bg-white rounded-3xl border-4 border-purple-300 shadow-xl p-6 mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-purple-500 text-white p-2.5 rounded-full"><i class="fa-solid fa-medal text-lg"></i></span>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800">เกณฑ์การประเมินผลสัมฤทธิ์ (Rubric Scoring)</h2>
+                        <p class="text-xs md:text-sm text-purple-600 font-semibold">ตารางชี้เป้าความสามารถการเรียนรู้ของสุดยอดสายลับ ป.3</p>
+                    </div>
+                </div>
+
+                <!-- Rubric Table Container -->
+                <div class="overflow-x-auto rounded-2xl border border-purple-200">
+                    <table class="w-full text-left border-collapse text-xs md:text-sm">
+                        <thead>
+                            <tr class="bg-purple-50 text-purple-900 border-b border-purple-200">
+                                <th class="p-3 font-bold w-1/4">ประเด็นการประเมิน</th>
+                                <th class="p-3 font-bold bg-green-50 text-green-800">ยอดเยี่ยม (3 คะแนน)</th>
+                                <th class="p-3 font-bold bg-yellow-50 text-yellow-800">พอใช้ (2 คะแนน)</th>
+                                <th class="p-3 font-bold bg-rose-50 text-rose-800">ปรับปรุง (1 คะแนน)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700 divide-y divide-purple-100 font-medium">
+                            <tr>
+                                <td class="p-3 font-bold bg-purple-50/30 text-purple-950">1. การวิเคราะห์ข้อมูลปัญหา</td>
+                                <td class="p-3">จับคู่กระดาษคำใบ้ของสุนัขหลงกับภาษาอังกฤษถูกทั้ง 4 ห้อง</td>
+                                <td class="p-3">จับคู่ถูกต้อง 2-3 ห้อง โดยสะกดคำศัพท์ได้ถูกต้องบางส่วน</td>
+                                <td class="p-3">ยังจับคู่ได้ไม่ถูกต้องต่ำกว่า 2 ห้อง และไม่คล้องจองกับคำใบ้</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold bg-purple-50/30 text-purple-950">2. คลังคำศัพท์ At Home</td>
+                                <td class="p-3">ระบุและสะกดคำศัพท์ Bedroom, Kitchen, Living room, Bathroom ถูกหมด</td>
+                                <td class="p-3">สะกดสับสนสระบางตัวแต่แปลความหมายภาษาไทยได้อย่างเข้าใจ</td>
+                                <td class="p-3">ยังไม่เข้าใจความหมายหรือไม่คุ้นเคยกับคำศัพท์ห้องในบ้านเลย</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold bg-purple-50/30 text-purple-950">3. ความร่วมมือแลกเปลี่ยนเรียนรู้</td>
+                                <td class="p-3">แสดงความคิดเห็นบนบอร์ด และแลกเปลี่ยนข้อมูลช่วยเหลือเพื่อนฝูงอย่างเด่นชัด</td>
+                                <td class="p-3">เข้าไปร่วมพิมพ์ข้อความตอบสั้นๆ ทักทายเพื่อสนับสนุนเพื่อน</td>
+                                <td class="p-3">อ่านความคิดเห็นอย่างเดียว โดยไม่ได้พิมพ์แบ่งปันสิ่งใดๆ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Part 2: Interactive Self-Assessment Form (Checklist) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Self reflection check list -->
+                <div class="bg-purple-50 rounded-3xl border-2 border-purple-200 p-6 shadow-md flex flex-col justify-between">
+                    <div>
+                        <span class="bg-purple-200 text-purple-800 text-xs px-3 py-1 rounded-full font-bold">Self-Reflection Check ✔️</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-2.5 mb-2">หนูประเมินตัวเองระดับไหนดีนะ?</h3>
+                        <p class="text-xs text-purple-950 mb-4 leading-relaxed">
+                            คลิกเลือกพฤติกรรมสะท้อนความเป็นจริงเพื่อประเมินความพยายามกู้ชีพเจ้าโกโก้ของนักเรียนด้วยความภาคภูมิใจ
+                        </p>
+
+                        <!-- Interactive Stars / Smileys Rating -->
+                        <div class="flex justify-around py-3 bg-white rounded-2xl border border-purple-100 mb-4">
+                            <button onclick="rateSelf(1)" class="smiley-btn text-3xl opacity-50 grayscale hover:scale-110 hover:opacity-100 hover:grayscale-0 transition-all flex flex-col items-center">
+                                <span>😴</span>
+                                <span class="text-xs font-bold text-gray-500 mt-1">ต้องพยายาม</span>
+                            </button>
+                            <button onclick="rateSelf(2)" class="smiley-btn text-3xl opacity-50 grayscale hover:scale-110 hover:opacity-100 hover:grayscale-0 transition-all flex flex-col items-center">
+                                <span>😊</span>
+                                <span class="text-xs font-bold text-gray-500 mt-1">ทำได้พอใช้</span>
+                            </button>
+                            <button onclick="rateSelf(3)" class="smiley-btn text-3xl opacity-50 grayscale hover:scale-110 hover:opacity-100 hover:grayscale-0 transition-all flex flex-col items-center">
+                                <span>🤩</span>
+                                <span class="text-xs font-bold text-gray-500 mt-1">สุดยอดไปเลย</span>
+                            </button>
+                        </div>
+                        <div id="self-rating-feedback" class="hidden text-center bg-purple-100 text-purple-800 text-sm font-bold p-2 rounded-xl mb-4"></div>
+
+                        <!-- Mini Checklist items -->
+                        <div class="space-y-2 text-sm text-gray-700">
+                            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-purple-100 cursor-pointer hover:bg-purple-100/30">
+                                <input type="checkbox" class="rounded text-purple-500 focus:ring-purple-400">
+                                <span>ฉันจำคำศัพท์ห้องในบ้านภาษาอังกฤษได้อย่างน้อย 4 คำ</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-purple-100 cursor-pointer hover:bg-purple-100/30">
+                                <input type="checkbox" class="rounded text-purple-500 focus:ring-purple-400">
+                                <span>ฉันเข้าชมวิดีโอและศึกษาด้วยความตั้งใจเพื่อเอามาใช้กู้ภัย</span>
+                            </label>
+                            <label class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-purple-100 cursor-pointer hover:bg-purple-100/30">
+                                <input type="checkbox" class="rounded text-purple-500 focus:ring-purple-400">
+                                <span>ฉันเสนอความช่วยเหลือให้ผู้อื่นบนกระดานข่าวสารอย่างสุภาพ</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button onclick="alertSelfAssessmentCompleted()" class="w-full mt-4 bg-purple-500 hover:bg-purple-600 text-white font-bold py-2.5 px-4 rounded-xl shadow-md transition-all text-xs md:text-sm">
+                        บันทึกการประเมินตนเองลงสมุดเกียรติยศ 💾
+                    </button>
+                </div>
+
+                <!-- Part 3: Mini Assessment Quiz for quick confirmation -->
+                <div class="bg-amber-50 rounded-3xl border-2 border-amber-200 p-6 shadow-md flex flex-col justify-between">
+                    <div>
+                        <span class="bg-amber-200 text-amber-800 text-xs px-3 py-1 rounded-full font-bold">Quiz Time! ✍️</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-2.5 mb-2">ทดสอบพลังปัญญาประดิษฐ์สืบสวน</h3>
+                        <p class="text-xs text-amber-950 mb-4 leading-relaxed">
+                            ควิซสั้นๆ 3 ข้อ ตอกย้ำความเข้าใจเรื่องห้องในบ้านภาษาอังกฤษ เพื่อสะสมแต้มความเก่งกาจ!
+                        </p>
+
+                        <!-- Quiz Body -->
+                        <div class="space-y-4" id="quiz-container">
+                            <!-- Q1 -->
+                            <div class="space-y-1.5 quiz-question" data-answer="Kitchen">
+                                <p class="text-sm font-bold text-gray-800">1) ห้องใดที่เราใช้ในการ "cook" (ทำกับข้าว) อร่อยๆ?</p>
+                                <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                                    <button type="button" onclick="selectQuizAnswer(this, 'Kitchen')" class="bg-white border-2 border-amber-200 hover:border-amber-400 rounded-xl py-2 px-3 transition-colors text-left">Kitchen 🍳</button>
+                                    <button type="button" onclick="selectQuizAnswer(this, 'Bathroom')" class="bg-white border-2 border-amber-200 hover:border-amber-400 rounded-xl py-2 px-3 transition-colors text-left">Bathroom 🛀</button>
+                                </div>
+                            </div>
+
+                            <!-- Q2 -->
+                            <div class="space-y-1.5 quiz-question hidden" data-answer="Living Room">
+                                <p class="text-sm font-bold text-gray-800">2) ห้องที่เรานอนดู "TV" สบายอารมณ์เรียกว่าห้องอะไร?</p>
+                                <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                                    <button type="button" onclick="selectQuizAnswer(this, 'Living Room')" class="bg-white border-2 border-amber-200 hover:border-amber-400 rounded-xl py-2 px-3 transition-colors text-left">Living Room 🛋️</button>
+                                    <button type="button" onclick="selectQuizAnswer(this, 'Bedroom')" class="bg-white border-2 border-amber-200 hover:border-amber-400 rounded-xl py-2 px-3 transition-colors text-left">Bedroom 🛌</button>
+                                </div>
+                            </div>
+
+                            <!-- Q3 -->
+                            <div class="space-y-1.5 quiz-question hidden" data-answer="Garden">
+                                <p class="text-sm font-bold text-gray-800">3) โกโก้อยากวิ่งเล่นเตะ "football" ข้างนอก ห้องนั้นคือส่วนใด?</p>
+                                <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                                    <button type="button" onclick="selectQuizAnswer(this, 'Garden')" class="bg-white border-2 border-amber-200 hover:border-amber-400 rounded-xl py-2 px-3 transition-colors text-left">Garden 🌳</button>
+                                    <button type="button" onclick="selectQuizAnswer(this, 'Kitchen')" class="bg-white border-2 border-amber-200 hover:border-amber-400 rounded-xl py-2 px-3 transition-colors text-left">Kitchen 🍳</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Success Banner (Initially Hidden) -->
+                        <div id="quiz-result-banner" class="hidden text-center bg-green-100 text-green-800 p-4 rounded-2xl border border-green-200 my-4">
+                            <span class="text-3xl">🎉</span>
+                            <h4 class="font-bold text-sm md:text-base mt-1">ยินดีด้วยคุณสอบผ่านด้วยความรู้เต็มร้อย!</h4>
+                            <p class="text-xs text-green-700">คุณตอบถูก <span id="quiz-score">0</span> คะแนนในสมุดสายลับ</p>
+                        </div>
+                    </div>
+
+                    <!-- Next Quiz Step button -->
+                    <button id="quiz-action-btn" onclick="nextQuizStep()" class="w-full mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded-xl shadow-md transition-all text-xs md:text-sm">
+                        ถัดไป ➡️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Beautiful Kids Educational Footer -->
+    <footer class="bg-amber-100 border-t border-amber-300 py-6 mt-12 text-center text-xs md:text-sm text-amber-900 font-semibold space-y-2">
+        <p>🐾 สื่อการสอนนี้ได้รับการอนุมัติการออกแบบวิชาการหลักสูตรบูรณาการภาษาอังกฤษและ PBL ชั้นประถมศึกษาปีที่ 3 🐾</p>
+        <p class="text-gray-500 text-[11px] font-medium">© 2026 ออกแบบและขับเคลื่อนเทคโนโลยีสำหรับโรงเรียนคุณธรรม ปลอดภัย ไร้กังวล</p>
+    </footer>
+
+    <script>
+        // State management representing stateful visual elements on screen
+        let activeTab = 'tab-home';
+        let quizIndex = 0;
+        let quizScore = 0;
+        let selectedAnswers = [];
+
+        // Switching Active Tabs with Beautiful Transitions & Indicator Changes
+        function switchTab(tabId) {
+            // Find all tabs & Buttons
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('opacity-100');
+            });
+            buttons.forEach(btn => {
+                // Strip active tab stylings
+                btn.classList.remove('bg-amber-100', 'text-amber-800', 'border-amber-400', 
+                                    'bg-cyan-100', 'text-cyan-800', 'border-cyan-400',
+                                    'bg-emerald-100', 'text-emerald-800', 'border-emerald-400',
+                                    'bg-rose-100', 'text-rose-800', 'border-rose-400',
+                                    'bg-purple-100', 'text-purple-800', 'border-purple-400');
+                btn.classList.add('text-gray-600', 'border-transparent');
+            });
+
+            // Active Target Element Selection
+            const activeContent = document.getElementById(tabId);
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+
+            activeContent.classList.remove('hidden');
+            setTimeout(() => {
+                activeContent.classList.add('opacity-100');
+            }, 50);
+
+            // Dynamically Color Coordinate tabs on Active States
+            if (tabId === 'tab-home') {
+                activeBtn.classList.add('bg-amber-100', 'text-amber-800', 'border-amber-400');
+            } else if (tabId === 'tab-resources') {
+                activeBtn.classList.add('bg-cyan-100', 'text-cyan-800', 'border-cyan-400');
+            } else if (tabId === 'tab-discussion') {
+                activeBtn.classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-400');
+            } else if (tabId === 'tab-solve') {
+                activeBtn.classList.add('bg-rose-100', 'text-rose-800', 'border-rose-400');
+            } else if (tabId === 'tab-eval') {
+                activeBtn.classList.add('bg-purple-100', 'text-purple-800', 'border-purple-400');
+            }
+
+            activeTab = tabId;
+            // Scroll back up gently to focus on content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Card Flip Utility function
+        function toggleFlip(element) {
+            const cardInner = element.querySelector('.preserve-3d');
+            cardInner.classList.toggle('rotate-y-180');
+        }
+
+        // Web Speech API wrapper to speak words out loud for Kids to hear
+        function speakWord(word, event) {
+            event.stopPropagation(); // Avoid triggering card flip again on play button
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8; // Speak slightly slower for P.3 kids
+                window.speechSynthesis.speak(utterance);
+            } else {
+                // Simulated browser audio popup fallback
+                showMockNotification('🔊 สัญญาณเสียง: ' + word);
+            }
+        }
+
+        // Interactive simulated video launch sequence
+        function playSimulatedVideo() {
+            showMockNotification("กำลังจำลองเสียงเพลง 'The Rooms in My House Song' สุดน่ารัก... 🎶\n(Bedroom, Bathroom, Living Room, Kitchen!)");
+        }
+
+        // Mock Popup notification to replace default alerts
+        function showMockNotification(message) {
+            const div = document.createElement('div');
+            div.className = "fixed bottom-5 left-1/2 -translate-x-1/2 bg-yellow-400 text-amber-950 font-bold px-6 py-4 rounded-2xl shadow-xl z-[9999] border-2 border-white flex items-center gap-3 text-sm md:text-base animate-bounce";
+            div.innerHTML = `<span>🔔</span> <p>${message}</p>`;
+            document.body.appendChild(div);
+            setTimeout(() => {
+                div.remove();
+            }, 3000);
+        }
+
+        // Quick Suggestion text filler
+        function insertSuggestion(text) {
+            const textarea = document.getElementById('commenter-text');
+            textarea.value = text;
+        }
+
+        // Interactive mockup message board submission logic
+        function postComment(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('commenter-name');
+            const textInput = document.getElementById('commenter-text');
+
+            if (!nameInput.value || !textInput.value) return;
+
+            const feed = document.getElementById('discussion-feed');
+            const container = document.createElement('div');
+            container.className = "bg-emerald-100/60 p-3.5 rounded-xl border border-emerald-300 shadow-sm animate-pulse-once";
+            container.innerHTML = `
+                <div class="flex items-center gap-2 mb-1.5">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-xs border border-white">ป.3</div>
+                    <div class="text-xs">
+                        <span class="font-bold text-gray-800">${nameInput.value}</span>
+                        <span class="text-gray-400 mx-1">•</span>
+                        <span class="text-gray-400">ตอนนี้เลย</span>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-700 font-medium">${textInput.value}</p>
+            `;
+
+            // Prepends comment on top of feed
+            feed.insertBefore(container, feed.firstChild);
+            
+            // Increment Comment count
+            const countLabel = document.getElementById('comments-count');
+            const currentCount = feed.children.length;
+            countLabel.textContent = `${currentCount} ข้อความ`;
+
+            // Reset Form fields
+            textInput.value = "";
+            showMockNotification("บันทึกข้อคิดเห็นลงสู่บอร์ดช่วยเหลือวิชาการแล้วจ้า!");
+        }
+
+        // Handle Problem Solving Mission Form Submission
+        function submitPBLSolution(event) {
+            event.preventDefault();
+            
+            // Gather values
+            const name = document.getElementById('student-name').value;
+            const sClass = document.getElementById('student-class').value;
+
+            const ans1 = document.getElementById('clue-1-answer').value;
+            const ans2 = document.getElementById('clue-2-answer').value;
+            const ans3 = document.getElementById('clue-3-answer').value;
+            const ans4 = document.getElementById('clue-4-answer').value;
+
+            // Simple verification - Clue 1: Kitchen, Clue 2: Bedroom, Clue 3: Bathroom, Clue 4: Living Room
+            if (ans1 === 'Kitchen' && ans2 === 'Bedroom' && ans3 === 'Bathroom' && ans4 === 'Living Room') {
+                // Populate Certificate
+                document.getElementById('cert-student-name').textContent = name;
+                document.getElementById('cert-student-class').textContent = sClass;
+                
+                // Trigger modal display
+                const modal = document.getElementById('certificate-modal');
+                modal.classList.remove('hidden');
+            } else {
+                showMockNotification("❌ มีห้องที่จับคู่ไม่ถูกต้องอยู่นะจ๊ะ ลองพิจารณาส่งความหมายสระสะกดคำใบ้ใหม่อีกครั้งนะสายลับตัวจิ๋ว!");
+            }
+        }
+
+        // Close certificate helper sequences
+        function closeModalOnly() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+
+        function closeModalAndGoToEval() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+            switchTab('tab-eval');
+        }
+
+        // Self Rating interactive star handler
+        function rateSelf(score) {
+            const btns = document.querySelectorAll('.smiley-btn');
+            btns.forEach((btn, index) => {
+                if (index + 1 === score) {
+                    btn.classList.remove('opacity-50', 'grayscale');
+                    btn.classList.add('opacity-100', 'scale-110');
+                } else {
+                    btn.classList.add('opacity-50', 'grayscale');
+                    btn.classList.remove('opacity-100', 'scale-110');
+                }
+            });
+
+            const feedback = document.getElementById('self-rating-feedback');
+            feedback.classList.remove('hidden');
+            if (score === 1) {
+                feedback.textContent = "หนูจะพยายามทบทวนบัตรคำศัพท์ความรู้เพิ่มเติมนะคะ! ✌️";
+            } else if (score === 2) {
+                feedback.textContent = "เยี่ยมเลย! ฉันทำภารกิจและท้าทายตนเองอย่างมีความสุข 😊";
+            } else {
+                feedback.textContent = "สุดยอดสายลับสามดาวกู้โลกกวาดคะแนนเต็มสิบไปเลยคุณเก่งมาก! 🌟🏆";
+            }
+        }
+
+        function alertSelfAssessmentCompleted() {
+            showMockNotification("💾 บันทึกผลสะท้อนพฤติกรรมความดีงามในฐานข้อมูลวิชาการแล้วจ้า!");
+        }
+
+        // Quiz Logic handling selection states
+        function selectQuizAnswer(button, value) {
+            const parent = button.closest('.quiz-question');
+            const siblings = parent.querySelectorAll('button');
+            
+            siblings.forEach(sib => {
+                sib.classList.remove('bg-amber-400', 'text-white', 'border-amber-600');
+                sib.classList.add('bg-white', 'text-gray-700');
+            });
+
+            button.classList.add('bg-amber-400', 'text-white', 'border-amber-600');
+            button.classList.remove('bg-white');
+
+            selectedAnswers[quizIndex] = value;
+        }
+
+        function nextQuizStep() {
+            const questions = document.querySelectorAll('.quiz-question');
+            
+            // Ensure student has answered the current question
+            if (!selectedAnswers[quizIndex]) {
+                showMockNotification("⚠️ เลือกตอบข้อนี้ก่อนนะจ๊ะลูกสุนัขกำลังมองอยู่!");
+                return;
+            }
+
+            // Check correct answer for state before advancing
+            const currentQ = questions[quizIndex];
+            const correctAns = currentQ.getAttribute('data-answer');
+            if (selectedAnswers[quizIndex] === correctAns) {
+                quizScore++;
+            }
+
+            quizIndex++;
+
+            if (quizIndex < questions.length) {
+                // Show next card
+                questions.forEach((q, idx) => {
+                    if (idx === quizIndex) q.classList.remove('hidden');
+                    else q.classList.add('hidden');
+                });
+            } else {
+                // Quiz Complete
+                document.getElementById('quiz-container').classList.add('hidden');
+                const banner = document.getElementById('quiz-result-banner');
+                banner.classList.remove('hidden');
+                document.getElementById('quiz-score').textContent = `${quizScore}/${questions.length}`;
+                
+                // Hide actions button
+                document.getElementById('quiz-action-btn').classList.add('hidden');
+                showMockNotification(`🎈 ทำควิซเสร็จสิ้น! ได้รับคะแนนสะสมแล้ว: ${quizScore}/${questions.length}`);
+            }
+        }
+
+        // Run functions immediately on window mount state setup
+        window.onload = function() {
+            console.log("Learning Platform Initialized.");
+        }
+    </script>
+</body>
+</html>
